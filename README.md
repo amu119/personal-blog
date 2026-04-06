@@ -17,6 +17,8 @@ Next.js app for Markdown notes with **public / private** posts, **email + passwo
 
    Set `DATABASE_URL`, `NEXTAUTH_SECRET` (e.g. `openssl rand -base64 32`), and `NEXTAUTH_URL` (production URL on Vercel).
 
+   **Local Postgres without TLS:** if you see “server does not support TLS”, remove `sslmode=require` from `DATABASE_URL` or append `?sslmode=disable` (see `.env.example`).
+
 2. Install and migrate:
 
    ```bash
@@ -52,4 +54,4 @@ Next.js app for Markdown notes with **public / private** posts, **email + passwo
 
 ## Stack
 
-Next.js 14 (App Router), TypeScript, Tailwind CSS, Prisma 5, PostgreSQL (`tsvector` + GIN for search), NextAuth (credentials), bcrypt, `react-markdown` + GFM + `rehype-pretty-code`.
+Next.js 14 (App Router), TypeScript, Tailwind CSS, Prisma 5, PostgreSQL (`tsvector` + GIN for search), NextAuth (credentials), bcrypt, `react-markdown` + GFM (code blocks are plain `<pre>`; Shiki-style async highlighters are incompatible with `react-markdown`’s sync pipeline).
